@@ -4,28 +4,27 @@
 [![rank](https://make.fun/badge/u-jackxyz72-one-line-to-your-boss-you-d-never-send-9dba4e70/imart2/he-cost-exactly-my-raise/rank.svg)](https://make.fun/bounty/u-jackxyz72-one-line-to-your-boss-you-d-never-send-9dba4e70/leaderboard?utm_source=github&utm_medium=readme&utm_campaign=u-jackxyz72-one-line-to-your-boss-you-d-never-send-9dba4e70)
 [![reward](https://make.fun/badge/u-jackxyz72-one-line-to-your-boss-you-d-never-send-9dba4e70/imart2/he-cost-exactly-my-raise/reward.svg)](https://make.fun/bounty/u-jackxyz72-one-line-to-your-boss-you-d-never-send-9dba4e70?utm_source=github&utm_medium=readme&utm_campaign=u-jackxyz72-one-line-to-your-boss-you-d-never-send-9dba4e70)
 
-Every raise conversation starts with a budget.
-The budget, apparently, does not exist.
-Then a consultant arrives with a slide deck.
-The consultant studies the team for six weeks.
-The consultant concludes the team is underpaid.
-Everyone in the room already knew that.
-The invoice for that insight is not small.
-It is, in fact, suspiciously familiar in size.
-It matches a raise that was refused earlier.
-That is the whole unsendable message in one scene.
+Training your replacement "for coverage" is never about coverage.
+Everyone in the room knows what the handover really means.
+So the handover in this scene is thorough: thirty-eight pages.
+Nothing important is missing, and nothing is accidental.
+Alongside it sits one extra folder, named very carefully.
+The folder holds every decision that was later denied.
+The new hire now owns the evidence and the job.
+He starts Monday, which is when the message becomes true.
+That is the whole unsendable line in one scene.
 The program in this repository writes that message to a file.
 It checks the length before writing anything.
-It checks the refusal opens the line.
-It checks the consultant and his verdict are present.
-It checks the final words price the consultant.
+It checks the coverage request opens the line.
+It checks the handover and the folder are present.
+It checks the final words start him on Monday.
 If any rule breaks, it refuses instead of shipping a weak line.
 Running it takes one short command in a terminal.
 Python 3 is the only thing it asks for.
 No packages, no network, no configuration files.
 The output folder is created when it does not exist yet.
 The file inside holds exactly one line of text.
-That line is the accusation, the evidence, and the invoice at once.
+That line is the request, the confession, and the deadline at once.
 Nothing else is printed, stored, or sent anywhere.
 
 ## Run it

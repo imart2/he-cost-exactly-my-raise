@@ -1,16 +1,19 @@
 """Emit the message that stays in the drafts folder forever.
 
-A raise was refused because the budget supposedly did not exist.
-Weeks later a consultant was paid to announce the team is underpaid.
-The fee for that announcement matches the refused raise, which is
-the entire accusation this little program writes out.
+Revision after round 1 (348/4,263, paid 3): the first line was neat
+arithmetic the reader had to finish, with no scene and no consequence
+still moving after the last word. The tournament winner opens on the
+familiar euphemism of training a replacement "for coverage", confesses
+to handing over a folder of denied decisions, and closes on a threat
+that is still travelling: he starts Monday.
 """
 
 import os
 
 MESSAGE = (
-    "You said there was no budget for my raise, then hired a "
-    "consultant to tell you we're underpaid. He cost exactly my raise."
+    "You asked me to train my replacement 'for coverage,' so I gave "
+    "him the 38-page handover and a folder called 'Decisions You "
+    "Denied.' He starts Monday."
 )
 
 MAX_CHARS = 200
@@ -21,8 +24,8 @@ def check_message(text: str) -> str:
 
     The gate wants UTF-8 text between 1 and 200 characters and not
     only white space. The brief wants a single line spoken straight
-    at the boss, so the refusal must open it, the consultant must
-    appear in the middle, and the pricing must close it.
+    at the boss: the coverage request opens it, the named folder is
+    the confession in the middle, and Monday closes it.
     """
     if not 1 <= len(text) <= MAX_CHARS:
         raise ValueError("message length outside the gate")
@@ -30,14 +33,14 @@ def check_message(text: str) -> str:
         raise ValueError("message must stay on one line")
     if text != text.strip() or not text.strip():
         raise ValueError("message must not be padded or blank")
-    if not text.startswith("You said there was no budget"):
-        raise ValueError("the refusal has to open the line")
-    if "consultant" not in text:
-        raise ValueError("the consultant is the exact moment")
-    if "underpaid" not in text:
-        raise ValueError("his verdict has to indict the refusal")
-    if not text.endswith("exactly my raise."):
-        raise ValueError("the invoice has to land last")
+    if not text.startswith("You asked me to train my replacement"):
+        raise ValueError("the coverage request has to open the line")
+    if "38-page handover" not in text:
+        raise ValueError("the handover size proves it was deliberate")
+    if "Decisions You Denied" not in text:
+        raise ValueError("the folder name is the confession")
+    if not text.endswith("He starts Monday."):
+        raise ValueError("the consequence has to land last")
     return text
 
 
@@ -52,9 +55,8 @@ def shape(text: str) -> str:
 
 def main() -> None:
     checked = check_message(MESSAGE)
-    # Twenty-three words: refusal, consultant, verdict, invoice.
-    # Anything longer would explain the joke instead of sending it.
-    assert shape(checked) == "23 words across 121 characters"
+    # Twenty-six words: coverage, handover, folder, Monday.
+    assert shape(checked) == "26 words across 149 characters"
     os.makedirs("/output", exist_ok=True)
     with open("/output/entry.txt", "w", encoding="utf-8") as handle:
         handle.write(checked + "\n")
