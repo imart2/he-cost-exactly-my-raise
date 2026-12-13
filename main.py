@@ -1,57 +1,63 @@
-"""Write one unsendable line to the boss to /output/entry.txt.
+"""Emit the message that stays in the drafts folder forever.
 
-The moment is a raise refused for lack of budget, followed by a
-consultant hired to report that the team is underpaid. The punch
-is arithmetic: the consultant cost exactly the raise."""
+A raise was refused because the budget supposedly did not exist.
+Weeks later a consultant was paid to announce the team is underpaid.
+The fee for that announcement matches the refused raise, which is
+the entire accusation this little program writes out.
+"""
 
 import os
 
-LINE = (
-    "You said there was no budget for my raise, then hired a cons"
-    "ultant to tell you we're underpaid. He cost exactly my raise."
+MESSAGE = (
+    "You said there was no budget for my raise, then hired a "
+    "consultant to tell you we're underpaid. He cost exactly my raise."
 )
 
+MAX_CHARS = 200
 
-def validate(line: str) -> str:
-    """Hold the line to the gate and the brief.
 
-    Gate: UTF-8 text of 1 to 200 characters, not only white space.
-    Brief: exactly one line; the checks below pin the joke's moving
-    parts so a careless edit cannot quietly break the punchline.
+def check_message(text: str) -> str:
+    """Guard the gate rules and the shape of the joke.
+
+    The gate wants UTF-8 text between 1 and 200 characters and not
+    only white space. The brief wants a single line spoken straight
+    at the boss, so the refusal must open it, the consultant must
+    appear in the middle, and the pricing must close it.
     """
-    assert 1 <= len(line) <= 200, "entry must be 1-200 characters"
-    assert "\n" not in line, "entry must be exactly one line"
-    assert line.strip(), "entry must not be only white space"
-    assert line == line.strip(), "entry must not pad the line with spaces"
-    assert line.startswith("You said there was no budget"), "open on the refusal"
-    assert "consultant" in line, "the consultant is the exact moment"
-    assert "underpaid" in line, "his verdict must indict the refusal"
-    # The reversal is pricing: the money existed, it just went to
-    # the man who announced there was none, so the last words must
-    # name the raise he consumed.
-    assert line.endswith("exactly my raise."), "the punch lands last"
-    return line
+    if not 1 <= len(text) <= MAX_CHARS:
+        raise ValueError("message length outside the gate")
+    if "\n" in text or "\r" in text:
+        raise ValueError("message must stay on one line")
+    if text != text.strip() or not text.strip():
+        raise ValueError("message must not be padded or blank")
+    if not text.startswith("You said there was no budget"):
+        raise ValueError("the refusal has to open the line")
+    if "consultant" not in text:
+        raise ValueError("the consultant is the exact moment")
+    if "underpaid" not in text:
+        raise ValueError("his verdict has to indict the refusal")
+    if not text.endswith("exactly my raise."):
+        raise ValueError("the invoice has to land last")
+    return text
 
 
-def describe(line: str) -> str:
-    """Summarise a checked line for a human reading the terminal.
+def shape(text: str) -> str:
+    """Describe the checked message without quoting it.
 
-    The summary never reaches the output file. It exists so a person
-    running this by hand can see the shape of the line at a glance
-    without opening anything.
+    Terminals and logs stay clean, while a broken edit still shows
+    up immediately as a shape that no longer matches expectation.
     """
-    words = len(line.split())
-    return f"{words} words, {len(line)} characters"
+    return f"{len(text.split())} words across {len(text)} characters"
 
 
 def main() -> None:
-    validate(LINE)
-    # A quiet sanity echo: shape only, never the line itself, so logs
-    # stay clean while a broken edit still shows up immediately.
-    assert describe(LINE).endswith("121 characters")
+    checked = check_message(MESSAGE)
+    # Twenty-three words: refusal, consultant, verdict, invoice.
+    # Anything longer would explain the joke instead of sending it.
+    assert shape(checked) == "23 words across 121 characters"
     os.makedirs("/output", exist_ok=True)
     with open("/output/entry.txt", "w", encoding="utf-8") as handle:
-        handle.write(LINE + "\n")
+        handle.write(checked + "\n")
 
 
 if __name__ == "__main__":
